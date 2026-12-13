@@ -6,10 +6,13 @@ namespace TagsCloud.Infrastructure.Rendering;
 
 public sealed class PngImageEncoder : IImageEncoder
 {
-    public void Save(Bitmap image, string outputPath)
+    public string FormatName => "png";
+    public string FileExtension => ".png";
+    public string SaveToPath(Bitmap bitmap, string path)
     {
-        var fullPath = Path.GetFullPath(outputPath);
+        var fullPath = Path.GetFullPath(Path.ChangeExtension(path, FileExtension));
         Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
-        image.Save(fullPath, ImageFormat.Png);
+        bitmap.Save(fullPath, ImageFormat.Png);
+        return fullPath;
     }
 }

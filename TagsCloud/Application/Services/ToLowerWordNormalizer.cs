@@ -2,8 +2,7 @@ using TagsCloud.Application.Abstractions;
 
 namespace TagsCloud.Application.Services;
 
-public class ToLowerWordNormalizer : IWordNormalizer
+public sealed class ToLowerWordNormalizer : IWordNormalizer
 {
-    public string Normalize(string word) 
-        => word.Trim().ToLowerInvariant();
+    public string ConvertToLowercase(string word) => word.Trim().ToLowerInvariant();
 }

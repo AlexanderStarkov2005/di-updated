@@ -1,37 +1,29 @@
 using System.Drawing;
-using TagsCloud.Algorithm.TagCloudVisualization;
 using TagsCloud.Application.Abstractions;
 using TagsCloud.Domain;
 
 namespace TagsCloud.Infrastructure.Layout;
 
-public sealed class CircularSpiralTagLayout : ITagLayout
+public sealed class CircularSpiralTagLayout(ICloudLayoutAlgorithm circularLayouter, IColorPicker colorPicker) : ITagCloudAlgorithm
 {
-    public IReadOnlyList<PlacedTag> Arrange(IReadOnlyList<Tag> tags, CloudOptions options)
+    public string Name => "circular";
+    public IReadOnlyList<PlacedTag> Arrange(IReadOnlyList<Tag> tags, CloudSettings settings)
     {
-        var layouter = new CircularCloudLayouter(new Point(0, 0));
-        var maximum = tags.Count == 0 ? 1 : tags.Max(tag => tag.Frequency);
-        var minimum = tags.Count == 0 ? 1 : tags.Min(tag => tag.Frequency);
-        var placed = new List<PlacedTag>();
-
-        foreach (var tag in tags.OrderByDescending(item => item.Frequency))
-        {
-            var fontSize = GetFontSize(tag.Frequency, minimum, maximum, options);
-            var measuredSize = Measure(tag.Text, fontSize, options.FontFamily);
-            var bounds = layouter.PutNextRectangle(measuredSize);
-            placed.Add(new PlacedTag(tag, bounds, fontSize, options.Palette[placed.Count % options.Palette.Count]));
-        }
-
-        return placed;
+        var orderedTags = tags.OrderByDescending(tag => tag.Frequency).ToArray();
+        if (orderedTags.Length == 0) return Array.Empty<PlacedTag>();
+        var min = orderedTags.Select(tag => tag.Frequency).Min();
+        var max = orderedTags.Select(tag => tag.Frequency).Max();
+        var sizes = orderedTags.Select(tag => Measure(tag.Text, GetFontSize(tag.Frequency, min, max, settings.Image), settings.Image.FontFamily)).ToArray();
+        var rectangles = circularLayouter.Arrange(sizes);
+        return orderedTags.Select((tag, i) => new PlacedTag(tag, rectangles[i], GetFontSize(tag.Frequency, min, max, settings.Image), colorPicker.Pick(i, settings))).ToArray();
     }
-
-    private static int GetFontSize(int frequency, int minimum, int maximum, CloudOptions options)
+    private static int GetFontSize(int frequency, int min, int max, ImageSettings settings) => max == min ? settings.MaxFontSize : settings.MinFontSize + (int)Math.Round((frequency - min) / (double)(max - min) * (settings.MaxFontSize - settings.MinFontSize));
+    private static Size Measure(string text, int fontSize, string family)
     {
-        throw new NotImplementedException();
-    }
-
-    private static Size Measure(string text, int fontSize, string fontFamily)
-    {
-        throw new NotImplementedException();
+        using var bitmap = new Bitmap(1, 1);
+        using var graphics = Graphics.FromImage(bitmap);
+        using var font = new Font(family, fontSize);
+        var size = graphics.MeasureString(text, font);
+        return new Size((int)Math.Ceiling(size.Width) + 4, (int)Math.Ceiling(size.Height) + 2);
     }
 }

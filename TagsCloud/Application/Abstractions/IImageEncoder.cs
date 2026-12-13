@@ -4,5 +4,7 @@ namespace TagsCloud.Application.Abstractions;
 
 public interface IImageEncoder
 {
-    void Save(Bitmap image, string outputPath);
+    string FormatName { get; }
+    string FileExtension { get; }
+    string SaveToPath(Bitmap bitmap, string path);
 }

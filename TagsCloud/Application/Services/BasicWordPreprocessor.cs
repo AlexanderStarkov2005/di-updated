@@ -1,11 +1,18 @@
+using System.Text.RegularExpressions;
 using TagsCloud.Application.Abstractions;
 
 namespace TagsCloud.Application.Services;
 
-public sealed class BasicWordPreprocessor(IStopWordProvider stopWords, IWordNormalizer normalizer) : IWordPreprocessor
+public sealed partial class BasicWordPreprocessor(IWordNormalizer wordNormalizer, IBoringWordProvider boringWordProvider) : IWordPreprocessor
 {
-    public IEnumerable<string> Process(IEnumerable<string> words) => words
-        .Select(normalizer.Normalize)
-        .Where(word => word.Length > 1)
-        .Where(word => !stopWords.GetWords().Contains(word));
+    [GeneratedRegex("[\\p{L}\\p{M}]+(?:['’][\\p{L}\\p{M}]+)*", RegexOptions.CultureInvariant)]
+    private static partial Regex WordPattern();
+
+    public IEnumerable<string> NormalizeAndFilter(IEnumerable<string> words)
+    {
+        var boringWords = boringWordProvider.GetBoringWords();
+        return words.SelectMany(line => WordPattern().Matches(line).Select(match => match.Value))
+            .Select(wordNormalizer.ConvertToLowercase)
+            .Where(word => !boringWords.Contains(word));
+    }
 }
