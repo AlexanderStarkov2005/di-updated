@@ -16,7 +16,7 @@ public sealed class TagCloudGenerator(
 {
     public GenerationResult Generate(GenerationRequest request)
     {
-        var source = wordSourceProvider.Create(request.Source.Path);
+        var source = wordSourceProvider.Get(request.Source.Path);
         var words = wordPreprocessor.NormalizeAndFilter(source.ReadWords(request.Source.Path));
         var tags = wordFrequencyCounter.Count(words);
         var algorithm = tagLayoutProvider.Get(request.AlgorithmName);
