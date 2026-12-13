@@ -1,4 +1,3 @@
-using System.Drawing;
 using TagsCloud.Application.Abstractions;
 using TagsCloud.Application.Services;
 using TagsCloud.Domain;

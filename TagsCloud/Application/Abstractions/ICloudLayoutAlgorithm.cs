@@ -1,5 +1,3 @@
-using System.Drawing;
-
 namespace TagsCloud.Application.Abstractions;
 
 public interface ICloudLayoutAlgorithm

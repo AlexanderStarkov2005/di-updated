@@ -1,4 +1,3 @@
-using System.Drawing;
 using TagsCloud.Algorithm.TagCloudVisualization.Geometry;
 
 namespace TagsCloud.Algorithm.TagCloudVisualization.Layout;

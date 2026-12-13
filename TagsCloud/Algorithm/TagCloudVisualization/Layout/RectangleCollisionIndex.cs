@@ -1,5 +1,3 @@
-using System.Drawing;
-
 namespace TagsCloud.Algorithm.TagCloudVisualization.Layout;
 
 public class RectangleCollisionIndex

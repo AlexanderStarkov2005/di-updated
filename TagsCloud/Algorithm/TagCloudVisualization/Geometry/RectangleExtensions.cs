@@ -1,5 +1,3 @@
-using System.Drawing;
-
 namespace TagsCloud.Algorithm.TagCloudVisualization.Geometry;
 
 public static class RectangleExtensions
