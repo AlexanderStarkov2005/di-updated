@@ -4,7 +4,7 @@ using TagsCloud.Domain;
 
 namespace TagsCloud.Infrastructure.Layout;
 
-public sealed class CircularSpiralTagLayout(ICloudLayoutAlgorithm circularLayouter, IColorPicker colorPicker) : ITagCloudAlgorithm
+public sealed class CircularSpiralTagLayout(ICloudLayoutAlgorithm circularLayouter, IColorPicker colorPicker) : ITagLayout
 {
     public string Name => "circular";
     public IReadOnlyList<PlacedTag> Arrange(IReadOnlyList<Tag> tags, CloudSettings settings)

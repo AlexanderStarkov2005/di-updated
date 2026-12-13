@@ -4,10 +4,9 @@ using TagsCloud.Domain;
 
 namespace TagsCloud.Infrastructure.Layout;
 
-public sealed class GridTagCloudAlgorithm(IColorPicker colorPicker) : ITagCloudAlgorithm
+public sealed class GridTagLayout(IColorPicker colorPicker) : ITagLayout
 {
     public string Name => "grid";
-
     public IReadOnlyList<PlacedTag> Arrange(IReadOnlyList<Tag> tags, CloudSettings settings)
     {
         var orderedTags = tags.OrderByDescending(tag => tag.Frequency).ToArray();

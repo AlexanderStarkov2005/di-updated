@@ -4,9 +4,9 @@ using TagsCloud.Application.Abstractions;
 
 namespace TagsCloud.Infrastructure.WordSource;
 
-/// <summary>Извлекает текст параграфов из документа Word OpenXML.</summary>
 public sealed class DocxWordSource : IWordSource
 {
+    public string Extension =>  ".docx";
     public IEnumerable<string> ReadWords(string path)
     {
         using var archive = ZipFile.OpenRead(path);
