@@ -1,3 +1,4 @@
+using System.Globalization;
 using FakeItEasy;
 using FluentAssertions;
 using NUnit.Framework;
@@ -13,7 +14,7 @@ public class BasicWordPreprocessorTests
     {
         var provider = A.Fake<IBoringWordProvider>();
         A.CallTo(() => provider.GetBoringWords()).Returns(new HashSet<string>(boringWords));
-        return new BasicWordPreprocessor(new ToLowerWordNormalizer(), provider);
+        return new BasicWordPreprocessor(provider);
     }
 
     [TestCase("Hello, WORLD!", new[] { "hello", "world" })]
@@ -35,5 +36,31 @@ public class BasicWordPreprocessorTests
         var result = Create("и", "в").NormalizeAndFilter(new[] { "И дом в лесу" });
 
         result.Should().Equal(new[] { "дом", "лесу" }, "скучные слова нужно отбрасывать после приведения к нижнему регистру (в том числе «И»)");
+    }
+    
+    [Test]
+    public void NormalizeAndFilter_LowersCaseAndTrimsWhitespace()
+    {
+        var result = Create().NormalizeAndFilter(new[] { "  ПрИвЕт\t" });
+        
+        result.Should().Equal(new[] { "привет" }, "слово должно стать строчным и без пробелов по краям");
+    }
+
+    [Test]
+    public void NormalizeAndFilter_DoesNotDependOnCurrentCulture()
+    {
+        var original = CultureInfo.CurrentCulture;
+        var result = Create().NormalizeAndFilter(new[] { "TITLE" });
+        
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
+
+            result.Should().Equal(new[] { "title" }, "приведение к нижнему регистру не должно зависеть от культуры системы");
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = original;
+        }
     }
 }

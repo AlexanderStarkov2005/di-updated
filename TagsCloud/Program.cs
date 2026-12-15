@@ -14,7 +14,6 @@ builder.RegisterType<TextFileWordSource>().As<IWordSource>().SingleInstance();
 builder.RegisterType<DocxWordSource>().As<IWordSource>().SingleInstance();
 builder.RegisterType<WordSourceProvider>().SingleInstance();
 builder.RegisterType<RussianStopWordProvider>().As<IBoringWordProvider>().SingleInstance();
-builder.RegisterType<ToLowerWordNormalizer>().As<IWordNormalizer>().SingleInstance();
 builder.RegisterType<BasicWordPreprocessor>().As<IWordPreprocessor>().SingleInstance();
 builder.RegisterType<WordFrequencyCounter>().As<IWordFrequencyCounter>().SingleInstance();
 builder.RegisterType<CircularCloudLayoutAlgorithm>().As<ICloudLayoutAlgorithm>().SingleInstance();
