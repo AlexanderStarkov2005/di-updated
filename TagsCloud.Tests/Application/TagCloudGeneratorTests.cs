@@ -51,7 +51,7 @@ public class TagCloudGeneratorTests
         A.CallTo(() => renderer.Render(placedTags, settings)).Returns(bitmap);
 
         encoder = A.Fake<IImageEncoder>();
-        A.CallTo(() => encoder.FormatName).Returns("png");
+        A.CallTo(() => encoder.FormatExtension).Returns(".png");
         A.CallTo(() => encoder.SaveToPath(bitmap, "out.png")).Returns(@"C:\saved\out.png");
 
         generator = new TagCloudGenerator(
@@ -67,7 +67,7 @@ public class TagCloudGeneratorTests
     public void TearDown() => bitmap.Dispose();
 
     private GenerationRequest Request(string input = "in.txt", string algorithm = "circular") =>
-        TestSettings.Request(input, "out.png", algorithm, "png", settings);
+        TestSettings.Request(input, "out.png", algorithm, ".png", settings);
 
     [Test]
     public void Generate_RunsAllStages_ReturnsSavedPathAndTagCount_AndDisposesBitmap()

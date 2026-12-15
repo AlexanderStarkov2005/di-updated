@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace TagsCloud.Presentation.Console;
 
-public sealed record CommandLineOptions(string InputPath, string OutputPath, string Algorithm, string ImageFormat, Size ImageSize, string FontFamily, int MinFontSize, int MaxFontSize, Color BackgroundColor, IReadOnlyList<Color> Palette)
+public sealed record CommandLineOptions(string InputPath, string OutputPath, string Algorithm, string ImageFormatExtension, Size ImageSize, string FontFamily, int MinFontSize, int MaxFontSize, Color BackgroundColor, IReadOnlyList<Color> Palette)
 {
     public static CommandLineOptions Parse(string[] args)
     {
@@ -23,7 +23,7 @@ public sealed record CommandLineOptions(string InputPath, string OutputPath, str
         if (palette.Length == 0) throw new ArgumentException("--colors must contain at least one color.");
 
         return new CommandLineOptions(
-            Get(values, "input", "words.txt"), Get(values, "output", "cloud.png"), Get(values, "algorithm", "circular"), Get(values, "format", "png"),
+            Get(values, "input", "words.txt"), Get(values, "output", "cloud.png"), Get(values, "algorithm", "circular"), Get(values, "format", ".png"),
             new Size(width, height), Get(values, "font", "Arial"), minimum, maximum, ParseColor(Get(values, "background", "#FFFFFF")), palette);
     }
 

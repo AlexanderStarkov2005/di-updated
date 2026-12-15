@@ -43,7 +43,7 @@ public sealed class SettingsPanel
             Width = 80,
             DropDownStyle = ComboBoxStyle.DropDownList
         };
-        _format.Items.AddRange(new object[] { "png", "jpeg" });
+        _format.Items.AddRange(new object[] { ".png", ".jpg" });
         _format.SelectedIndex = 0;
 
         _width = new NumericUpDown

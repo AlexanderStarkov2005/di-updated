@@ -18,7 +18,7 @@ public class CommandLineOptionsTests
         options.InputPath.Should().Be("words.txt", "входной файл по умолчанию - words.txt");
         options.OutputPath.Should().Be("cloud.png", "выходной файл по умолчанию - cloud.png");
         options.Algorithm.Should().Be("circular", "алгоритм по умолчанию - circular");
-        options.ImageFormat.Should().Be("png", "формат по умолчанию - png");
+        options.ImageFormatExtension.Should().Be(".png", "формат по умолчанию - png");
         options.ImageSize.Should().Be(new Size(1200, 800), "размер по умолчанию - 1200×800");
         options.MinFontSize.Should().Be(12, "минимальный кегль по умолчанию - 12");
         options.MaxFontSize.Should().Be(64, "максимальный кегль по умолчанию - 64");
@@ -30,7 +30,7 @@ public class CommandLineOptionsTests
     {
         var options = CommandLineOptions.Parse(new[]
         {
-            "--input=in.docx", "-output=out/result.jpg", "ALGORITHM=grid", "--format=jpeg",
+            "--input=in.docx", "-output=out/result.jpg", "ALGORITHM=grid", "--format=.jpg",
             "--size=800x600", "--font=Consolas", "--min-font=8", "--max-font=40",
             "--background=#101010", "--colors=#FF0000 , ,Blue", "--unknown=1", "--verbose"
         });
@@ -38,7 +38,7 @@ public class CommandLineOptionsTests
         options.InputPath.Should().Be("in.docx");
         options.OutputPath.Should().Be("out/result.jpg", "дефисы в начале имени необязательны");
         options.Algorithm.Should().Be("grid", "имена аргументов не зависят от регистра");
-        options.ImageFormat.Should().Be("jpeg");
+        options.ImageFormatExtension.Should().Be(".jpg");
         options.ImageSize.Should().Be(new Size(800, 600));
         options.FontFamily.Should().Be("Consolas");
         options.MinFontSize.Should().Be(8);
