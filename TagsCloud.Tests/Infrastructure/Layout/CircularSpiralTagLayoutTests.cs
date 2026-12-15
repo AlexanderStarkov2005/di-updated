@@ -21,6 +21,8 @@ public class CircularSpiralTagLayoutTests
     {
         sizesPassedToAlgorithm = new List<Size>();
         
+        var measurer = new BasicTextMeasurer();
+        
         var algorithm = A.Fake<ICloudLayoutAlgorithm>();
         A.CallTo(() => algorithm.Arrange(A<IEnumerable<Size>>._)).ReturnsLazily((IEnumerable<Size> sizes) =>
         {
@@ -33,7 +35,7 @@ public class CircularSpiralTagLayoutTests
         A.CallTo(() => picker.Pick(A<int>._, A<CloudSettings>._))
             .ReturnsLazily((int index, CloudSettings _) => Color.FromArgb(255, index, 0, 0));
 
-        layout = new CircularSpiralTagLayout(algorithm, picker);
+        layout = new CircularSpiralTagLayout(algorithm, picker, measurer);
     }
 
     [Test]

@@ -20,6 +20,7 @@ builder.RegisterType<CircularCloudLayoutAlgorithm>().As<ICloudLayoutAlgorithm>()
 builder.RegisterType<PaletteColorPicker>().As<IColorPicker>().SingleInstance();
 builder.RegisterType<CircularSpiralTagLayout>().As<ITagLayout>().SingleInstance();
 builder.RegisterType<GridTagLayout>().As<ITagLayout>().SingleInstance();
+builder.RegisterType<BasicTextMeasurer>().As<ITextMeasurer>().SingleInstance();
 builder.RegisterType<TagLayoutProvider>().SingleInstance();
 builder.RegisterType<PngImageEncoder>().As<IImageEncoder>().SingleInstance();
 builder.RegisterType<JpegImageEncoder>().As<IImageEncoder>().SingleInstance();

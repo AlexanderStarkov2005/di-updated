@@ -12,7 +12,7 @@ namespace TagsCloud.Tests.Infrastructure.Layout;
 [TestFixture]
 public class GridTagLayoutTests
 {
-    private readonly GridTagLayout layout = new(A.Fake<IColorPicker>());
+    private readonly GridTagLayout layout = new(A.Fake<IColorPicker>(), A.Fake<ITextMeasurer>());
 
     private static Tag[] Tags(int count) =>
         Enumerable.Range(0, count).Select(i => new Tag($"w{i}", count - i)).ToArray();
