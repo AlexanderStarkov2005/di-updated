@@ -16,7 +16,10 @@ public sealed class CircularSpiralTagLayout(ICloudLayoutAlgorithm circularLayout
         var rectangles = circularLayouter.Arrange(sizes);
         return orderedTags.Select((tag, i) => new PlacedTag(tag, rectangles[i], GetFontSize(tag.Frequency, min, max, settings.Image), colorPicker.Pick(i, settings))).ToArray();
     }
-    private static int GetFontSize(int frequency, int min, int max, ImageSettings settings) => max == min ? settings.MaxFontSize : settings.MinFontSize + (int)Math.Round((frequency - min) / (double)(max - min) * (settings.MaxFontSize - settings.MinFontSize));
+    private static int GetFontSize(int frequency, int min, int max, ImageSettings settings) => max == min 
+        ? settings.MaxFontSize 
+        : settings.MinFontSize + (int)Math.Round((frequency - min) / (double)(max - min) 
+                                                 * (settings.MaxFontSize - settings.MinFontSize));
     private static Size Measure(string text, int fontSize, string family)
     {
         using var bitmap = new Bitmap(1, 1);
