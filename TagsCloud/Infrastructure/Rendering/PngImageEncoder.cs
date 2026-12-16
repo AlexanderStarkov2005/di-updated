@@ -10,7 +10,7 @@ public sealed class PngImageEncoder : IImageEncoder
     {
         var fullPath = Path.GetFullPath(Path.ChangeExtension(path, FormatExtension));
         Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
-        //bitmap.Save(fullPath, ImageFormat.Png);
+        bitmap.Save(fullPath, ImageFormat.Png);
         return fullPath;
     }
 }

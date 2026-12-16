@@ -79,6 +79,16 @@ public sealed class SettingsPanel
             Maximum = 500,
             Value = 64
         };
+        
+        _minSize.ValueChanged += (_, _) =>
+        {
+            _maxSize.Minimum = _minSize.Value;
+        };
+
+        _maxSize.ValueChanged += (_, _) =>
+        {
+            _minSize.Maximum = _maxSize.Value;
+        };
 
         _padding = new NumericUpDown
         {
