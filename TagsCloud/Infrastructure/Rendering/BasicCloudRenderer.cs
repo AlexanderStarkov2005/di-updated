@@ -17,7 +17,7 @@ public sealed class BasicCloudRenderer : ICloudRenderer
         if (settings.Image.Size.Width < cloudWidth ||
             settings.Image.Size.Height < cloudHeight)
         {
-            throw new ArgumentOutOfRangeException(nameof(settings.Image.Size), GetOutOfRangeExceptionMessage(cloudWidth, 
+            throw new ArgumentException(GetOutOfRangeExceptionMessage(cloudWidth, 
                 cloudHeight, 
                 settings.Image.Size.Width, 
                 settings.Image.Size.Height));
@@ -44,7 +44,7 @@ public sealed class BasicCloudRenderer : ICloudRenderer
     {
         return new StringBuilder("Size of the cloud is bigger than the one you set, ")
             .Append(cloudWidth > imageWidth? $"width exceeding: {cloudWidth - imageWidth} " : "")
-            .Append(cloudHeight > imageHeight? $"height exceeding: {cloudHeight - imageHeight} " : "")
-            .ToString();
+            .Append(cloudHeight > imageHeight? $"height exceeding: {cloudHeight - imageHeight}" : "")
+            .ToString().Trim();
     }
 }

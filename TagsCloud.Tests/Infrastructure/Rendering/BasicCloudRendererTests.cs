@@ -12,14 +12,13 @@ public class BasicCloudRendererTests
     private readonly BasicCloudRenderer renderer = new();
 
     [Test]
-    public void Render_CloudLargerThanImage_GrowsImageToFitCloudWithPadding()
+    public void Render_CloudLargerThanImage_ThrowsException()
     {
         var settings = TestSettings.Create(width: 300, height: 200, padding: 10);
         var tags = new[] { TestSettings.Placed("x", bounds: new Rectangle(0, 0, 1000, 50)) };
 
-        using var bitmap = renderer.Render(tags, settings);
+        Action act = () => renderer.Render(tags, settings);
 
-        bitmap.Size.Should().Be(new Size(1020, 200),
-            "облако шире картинки: ширина = 1000 + 2·10 (отступы), а высоты хватает, поэтому она остаётся 200");
+        act.Should().Throw<ArgumentException>("превышение облаком заданного размера выбрасывает исключение с превышенными величинами").WithMessage("Size of the cloud is bigger than the one you set, width exceeding: 720");
     }
 }
