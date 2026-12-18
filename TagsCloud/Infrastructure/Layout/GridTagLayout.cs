@@ -18,7 +18,7 @@ public sealed class GridTagLayout(IColorPicker colorPicker, ITextMeasurer textMe
         if (orderedTags.Length == 0)
             return Array.Empty<PlacedTag>();
         
-        var availableWidth = settings.Image.Size.Width;
+        var availableWidth = settings.Image.Size.Width - settings.Image.Padding * 2;
         var result = new List<PlacedTag>(orderedTags.Length);
         
         var min = orderedTags.Select(tag => tag.Frequency).Min();
